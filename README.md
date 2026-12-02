@@ -33,6 +33,7 @@ the [cc65 web site](https://cc65.github.io):
 | Bit Corporation         | Gamate                              |
 | Berkeley Softworks      | GEOS (Apple/CBM)                    |
 | LUnix Team              | LUnix (C64)                         |
+| MEGA                    | MEGA65                              |
 | Nintendo                | Nintendo Entertainment System (NES) |
 | Ohio Scientific         | OSI C1P                             |
 | MOS Technology, Inc.    | KIM-1                               |
@@ -61,6 +62,7 @@ enhanced by James E. Hendrix.
 ### Core team members
 
 * [Christian Groessler](https://github.com/groessler): Atari, Atari5200, and CreatiVision library Maintainer
+* [Colin Leroy-Mira](https://github.com/colinleroy): Apple II library Maintainer
 * [dqh](https://github.com/dqh-au): GHA help
 * [Greg King](https://github.com/greg-king5): all around hackery
 * [groepaz](https://github.com/mrdudz): CBM library, Project Maintainer
