@@ -124,6 +124,14 @@ DISK_atarixl   = testcode.atr
 # For convenience, these groups and lines are sorted alphabetically, first
 # by target-machine group, then by mission, then by program and sub-target.
 
+# These programs take arguments; on rp6502, that needs rp6502-argv-malloc.o.
+LDFLAGS_arg-test_rp6502    = rp6502-argv-malloc.o
+LDFLAGS_clock-test_rp6502  = rp6502-argv-malloc.o
+LDFLAGS_ft_rp6502          = rp6502-argv-malloc.o
+LDFLAGS_getopt-test_rp6502 = rp6502-argv-malloc.o
+LDFLAGS_mouse-test_rp6502  = rp6502-argv-malloc.o
+LDFLAGS_seek_rp6502        = rp6502-argv-malloc.o
+
 # --------------------------------------------------------------------------
 # Generic rules
 
@@ -877,12 +885,12 @@ platforms:
 
 mouse-test: mouse-test.o getsp.o
 	$(if $(QUIET),echo $(SYS):$@)
-	$(LD) $(LDFLAGS) -t $(SYS) -o $@ $^ $(SYS).lib
+	$(LD) $(LDFLAGS_$(@F)_$(SYS)) $(LDFLAGS) -t $(SYS) -o $@ $^ $(SYS).lib
 
 ifneq ($(SYS),vic20)
 ft: ft.o getsp.o
 	$(if $(QUIET),echo $(SYS):$@)
-	$(LD) $(LDFLAGS) -t $(SYS) -o $@ $^ $(SYS).lib
+	$(LD) $(LDFLAGS_$(@F)_$(SYS)) $(LDFLAGS) -t $(SYS) -o $@ $^ $(SYS).lib
 endif
 
 # some programs need more memory on the vic20
