@@ -27,24 +27,12 @@
 #ifndef _RP6502_CC65_H
 #define _RP6502_CC65_H
 
-/* This file is for the cc65 library. It comes with <target.h>, which the
-** headers of the library include. A program that uses only the Picocomputer
-** API includes <rp6502.h>.
-*/
-
-/* Keys that cgetc() returns as the byte the terminal sends for them */
+/* conio key codes, from cgetc() */
 #define CH_STOP         0x03    /* Ctrl-C */
 #define CH_TAB          0x09
 #define CH_ENTER        0x0D
 #define CH_ESC          0x1B
 #define CH_DEL          0x7F    /* Backspace */
-
-/* Keys that the terminal sends as an escape sequence, which cgetc() returns
-** as one byte. Every byte from 0x20 to 0xFF is a character that some keyboard
-** layout types, so these codes are control codes. The values are our own,
-** and are codes that the terminal shows as a character, not ones that it
-** acts on. A Ctrl key that sends the same code reads as that key.
-*/
 #define CH_HOME         0x01
 #define CH_END          0x02
 #define CH_PGUP         0x04
@@ -64,9 +52,7 @@
 #define CH_CURS_RIGHT   0x1E
 #define CH_CURS_LEFT    0x1F
 
-/* Line drawing. cputc() shows these codes as the line drawing characters of
-** the VT100, which are the same in every code page and on every terminal.
-*/
+/* conio line drawing characters, for cputc() */
 #define CH_HLINE        0x10
 #define CH_VLINE        0x11
 #define CH_ULCORNER     0x12
@@ -79,9 +65,7 @@
 #define CH_RTEE         0x19
 #define CH_CROSS        0x1A
 
-/* Colors. These are the 16 ANSI colors of the terminal by their numbers.
-** textcolor() and bgcolor() also take any of the 256 colors by its number.
-*/
+/* conio colors */
 #define COLOR_BLACK             0x00
 #define COLOR_RED               0x01
 #define COLOR_GREEN             0x02
@@ -99,14 +83,28 @@
 #define COLOR_LIGHTCYAN         0x0E
 #define COLOR_LIGHTWHITE        0x0F
 
-/* The terminal has no border. This makes bordercolor() in conio.h a macro
-** that does nothing.
-*/
+/* TGI palette colors */
+#define TGI_COLOR_BLACK         COLOR_BLACK
+#define TGI_COLOR_RED           COLOR_RED
+#define TGI_COLOR_GREEN         COLOR_GREEN
+#define TGI_COLOR_YELLOW        COLOR_YELLOW
+#define TGI_COLOR_BLUE          COLOR_BLUE
+#define TGI_COLOR_MAGENTA       COLOR_MAGENTA
+#define TGI_COLOR_CYAN          COLOR_CYAN
+#define TGI_COLOR_WHITE         COLOR_WHITE
+#define TGI_COLOR_GRAY          COLOR_GRAY
+#define TGI_COLOR_LIGHTRED      COLOR_LIGHTRED
+#define TGI_COLOR_LIGHTGREEN    COLOR_LIGHTGREEN
+#define TGI_COLOR_LIGHTYELLOW   COLOR_LIGHTYELLOW
+#define TGI_COLOR_LIGHTBLUE     COLOR_LIGHTBLUE
+#define TGI_COLOR_LIGHTMAGENTA  COLOR_LIGHTMAGENTA
+#define TGI_COLOR_LIGHTCYAN     COLOR_LIGHTCYAN
+#define TGI_COLOR_LIGHTWHITE    COLOR_LIGHTWHITE
+
+/* conio functions that are macros */
 #define _bordercolor(color)     COLOR_BLACK
 
-/* Masks for joy_read(). The four joysticks are the four gamepads. A direction
-** is the d-pad or the left stick. Buttons 1 to 4 are A, B, X, and Y.
-*/
+/* Masks for joy_read */
 #define JOY_UP_MASK             0x01
 #define JOY_DOWN_MASK           0x02
 #define JOY_LEFT_MASK           0x04
@@ -116,12 +114,25 @@
 #define JOY_BTN_3_MASK          0x40
 #define JOY_BTN_4_MASK          0x80
 
-/* The drivers are linked into the program. There are no driver files. */
+/* No support for dynamically loadable drivers */
 #define DYN_DRV                 0
 
 /* The addresses of the static drivers */
-extern void rp6502_stdjoy_joy[];        /* Referred to by joy_static_stddrv[] */
-extern void rp6502_tablet_mou[];        /* Referred to by mouse_static_stddrv[] */
+extern void rp6502_stdjoy_joy[];        /* joy_static_stddrv[] */
+extern void rp6502_tablet_mou[];        /* mouse_static_stddrv[] */
+extern void rp6502_320_240_16_tgi[];    /* tgi_static_stddrv[] */
+extern void rp6502_320_240_4p2_tgi[];
+extern void rp6502_320_200_256_tgi[];
+extern void rp6502_320_200_16p2_tgi[];
+extern void rp6502_320_180_256_tgi[];
+extern void rp6502_320_180_16p2_tgi[];
+extern void rp6502_640_480_2_tgi[];
+extern void rp6502_640_400_4_tgi[];
+extern void rp6502_640_400_2p2_tgi[];
+extern void rp6502_640_360_4_tgi[];
+extern void rp6502_640_360_2p2_tgi[];
+
+void waitvsync (void);
 
 /* End of rp6502_cc65.h */
 #endif

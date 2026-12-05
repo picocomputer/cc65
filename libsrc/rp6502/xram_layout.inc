@@ -1,9 +1,8 @@
 ;
 ; 2026, Rumbledethumps
 ;
-; The XRAM memory map of the cc65 drivers. A program that uses them gives
-; XRAM to the library. The device blocks are from the Picocomputer manual,
-; with only what the drivers use.
+; The XRAM layout of the built-in drivers. A program that uses the
+; built-in drivers can't use XRAM.
 ;
 
 .ifndef XRAM_LAYOUT_INC
@@ -76,14 +75,58 @@ TABLET_CURSOR_ARROW = 1
     .res (::TABLET_CONTACTS - 1) * .sizeof(contact)
 .endstruct
 
-; The layout
+; Canvas, colors, and mode 3, for the graphics drivers
 
-.struct xram_layout_t
-    gamepad .tag gamepad_t
-    tablet  .tag tablet_t
+.macro xreg_vga_canvas canvas
+    xreg $1, $0, $00, canvas
+.endmacro
+
+CANVAS_CONSOLE = 0
+CANVAS_320X240 = 1
+CANVAS_320X180 = 2
+CANVAS_640X480 = 3
+CANVAS_640X360 = 4
+CANVAS_320X200 = 5
+CANVAS_640X400 = 6
+
+.macro COLOR_FROM_RGBA r, g, b, alpha
+    .word (((b) >> 3) << 11) | (((g) >> 3) << 6) | (((alpha) >> 7) << 5) | ((r) >> 3)
+.endmacro
+
+.macro xreg_vga_mode3 options, config, plane, begin, end
+    xreg $1, $0, $01, 3, options, config, plane, begin, end
+.endmacro
+
+MODE3_1BPP  = $00
+MODE3_2BPP  = $01
+MODE3_4BPP  = $02
+MODE3_8BPP  = $03
+
+.struct mode3_config_t
+    x_wrap           .byte
+    y_wrap           .byte
+    x_pos_px         .word
+    y_pos_px         .word
+    width_px         .word
+    height_px        .word
+    xram_data_ptr    .word
+    xram_palette_ptr .word
 .endstruct
 
-XRAM_GAMEPAD = xram_layout_t::gamepad
-XRAM_TABLET  = xram_layout_t::tablet
+; The layout. The bitmap has room for the largest graphics mode.
+
+.struct xram_layout_t
+    gamepad     .tag gamepad_t
+    tablet      .tag tablet_t
+    tgi_config  .tag mode3_config_t
+    tgi_palette .res 256 * 2
+    tgi_bitmap  .res 64000
+.endstruct
+
+XRAM_GAMEPAD     = xram_layout_t::gamepad
+XRAM_TABLET      = xram_layout_t::tablet
+XRAM_TGI_CONFIG  = xram_layout_t::tgi_config
+XRAM_TGI_PALETTE = xram_layout_t::tgi_palette
+XRAM_TGI_BITMAP  = xram_layout_t::tgi_bitmap
 
 .endif

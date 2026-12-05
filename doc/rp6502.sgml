@@ -73,6 +73,104 @@ Programs containing RP6502-specific code may use the <tt/rp6502.h/ or
 
 
 
+<sect>Drivers<p>
+
+The drivers are linked into the program; there are no loadable driver files.
+A program that uses the built-in drivers can't use the extended memory
+(XRAM) of the Picocomputer.
+
+
+<sect1>Graphics drivers<p>
+
+The default driver, <tt/tgi_static_stddrv/, points to
+<tt/rp6502_320_240_16_tgi/.
+
+Each canvas has a driver with the most colors that fit in one page, and one
+with the most colors that fit in two pages. A driver is named for its
+width, height, and colors, and <tt/p2/ marks two pages. Pixels are square on
+every canvas.
+
+<descrip>
+  <tag><tt/rp6502_320_240_16_tgi/, <tt/rp6502_320_240_4p2_tgi/</tag>
+  320 across and 240 down: 16 colors, or 4 colors with two pages.
+
+  <tag><tt/rp6502_320_200_256_tgi/, <tt/rp6502_320_200_16p2_tgi/</tag>
+  320 across and 200 down: 256 colors, or 16 colors with two pages.
+
+  <tag><tt/rp6502_320_180_256_tgi/, <tt/rp6502_320_180_16p2_tgi/</tag>
+  320 across and 180 down: 256 colors, or 16 colors with two pages.
+
+  <tag><tt/rp6502_640_480_2_tgi/</tag>
+  640 across and 480 down: 2 colors.
+
+  <tag><tt/rp6502_640_400_4_tgi/, <tt/rp6502_640_400_2p2_tgi/</tag>
+  640 across and 400 down: 4 colors, or 2 colors with two pages.
+
+  <tag><tt/rp6502_640_360_4_tgi/, <tt/rp6502_640_360_2p2_tgi/</tag>
+  640 across and 360 down: 4 colors, or 2 colors with two pages.
+</descrip><p>
+
+<tt/waitvsync()/ before <tt/tgi_setviewpage()/ changes the page between
+frames.
+
+A palette entry is one of the 256 colors of the terminal, by its number; the
+<tt/TGI_COLOR_/ names are the first 16. The default palette has the colors in
+order, except that white is at 1 and red at 15. Text is drawn with an 8x8
+font.
+
+
+<sect1>Extended memory drivers<p>
+
+No extended memory drivers are available for the Picocomputer.
+
+
+<sect1>Joystick drivers<p>
+
+The default driver, <tt/joy_static_stddrv/, points to <tt/rp6502_stdjoy_joy/.
+
+<descrip>
+  <tag><tt/rp6502_stdjoy_joy/</tag>
+  The four joysticks are the four gamepads. A direction is the d-pad or the
+  left stick. Buttons 1 to 4 are <bf/A/, <bf/B/, <bf/X/, and <bf/Y/.
+</descrip><p>
+
+
+<sect1>Mouse drivers<p>
+
+The default driver, <tt/mouse_static_stddrv/, points to
+<tt/rp6502_tablet_mou/.
+
+<descrip>
+  <tag><tt/rp6502_tablet_mou/</tag>
+  Reads the pointer of the tablet, which every mouse, pen, and touchscreen
+  moves, in pixels of the canvas; on the terminal, a character is 8 pixels
+  wide and 16 tall. The default callbacks show and hide the
+  pointer that the VGA draws. <tt/mouse_move()/ lasts until the pointer next
+  moves.
+</descrip><p>
+
+
+<sect1>RS232 device drivers<p>
+
+No serial drivers are available for the Picocomputer.
+
+
+
+<sect>Other hints<p>
+
+<sect1>conio<p>
+
+conio draws on the terminal. <tt/clrscr()/ reads the size of the screen.
+<tt/cgetc()/ returns the keys that the terminal sends as escape sequences,
+such as the cursor keys, as one <tt/CH_/ code each; the codes are control
+codes, since every code from &dollar;20 up is a character on some keyboard.
+<tt/cputc()/ draws the <tt/CH_/ line drawing codes with the line drawing
+characters of the VT100. <tt/textcolor()/ and <tt/bgcolor()/ take any of the
+256 colors of the terminal; the <tt/COLOR_/ names are the first 16. The screen
+has no border.
+
+
+
 <sect>License<p>
 
 This software is provided "as-is", without any expressed or implied
