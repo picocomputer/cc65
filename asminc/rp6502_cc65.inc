@@ -59,3 +59,14 @@ COLOR_LIGHTBLUE     = $0C
 COLOR_LIGHTMAGENTA  = $0D
 COLOR_LIGHTCYAN     = $0E
 COLOR_LIGHTWHITE    = $0F
+
+; Masks for joy_read(). The four joysticks are the four gamepads. A direction
+; is the d-pad or the left stick. Buttons 1 to 4 are A, B, X, and Y.
+JOY_UP_MASK         = $01
+JOY_DOWN_MASK       = $02
+JOY_LEFT_MASK       = $04
+JOY_RIGHT_MASK      = $08
+JOY_BTN_1_MASK      = $10
+JOY_BTN_2_MASK      = $20
+JOY_BTN_3_MASK      = $40
+JOY_BTN_4_MASK      = $80

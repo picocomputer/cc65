@@ -22,6 +22,13 @@
 #include <dbg.h>
 #include <cc65.h>
 
+/* The height of a character on the screen, in mouse pixels */
+#ifdef __RP6502__
+#  define CHAR_HEIGHT   16
+#else
+#  define CHAR_HEIGHT   8
+#endif
+
 #define max(a,b)  (((a) > (b)) ? (a) : (b))
 #define min(a,b)  (((a) < (b)) ? (a) : (b))
 
@@ -324,11 +331,11 @@ top:
     /* Put a cross at the center of the screen. */
     gotoxy (width / 2 - 3, height / 2 - 1);
 #if defined(__CBM__)
-    cprintf ("%3u,%3u\r\n%*s\xDB", width / 2 * 8 + 4, height / 2 * 8 + 4,
-             width / 2, "");
+    cprintf ("%3u,%3u\r\n%*s\xDB", width / 2 * 8 + 4,
+             height / 2 * CHAR_HEIGHT + CHAR_HEIGHT / 2, width / 2, "");
 #else
-    cprintf ("%3u,%3u\r\n%*s+", width / 2 * 8 + 4, height / 2 * 8 + 4,
-             width / 2, "");
+    cprintf ("%3u,%3u\r\n%*s+", width / 2 * 8 + 4,
+             height / 2 * CHAR_HEIGHT + CHAR_HEIGHT / 2, width / 2, "");
 #endif
 
     /* Test loop */

@@ -104,5 +104,24 @@
 */
 #define _bordercolor(color)     COLOR_BLACK
 
+/* Masks for joy_read(). The four joysticks are the four gamepads. A direction
+** is the d-pad or the left stick. Buttons 1 to 4 are A, B, X, and Y.
+*/
+#define JOY_UP_MASK             0x01
+#define JOY_DOWN_MASK           0x02
+#define JOY_LEFT_MASK           0x04
+#define JOY_RIGHT_MASK          0x08
+#define JOY_BTN_1_MASK          0x10
+#define JOY_BTN_2_MASK          0x20
+#define JOY_BTN_3_MASK          0x40
+#define JOY_BTN_4_MASK          0x80
+
+/* The drivers are linked into the program. There are no driver files. */
+#define DYN_DRV                 0
+
+/* The addresses of the static drivers */
+extern void rp6502_stdjoy_joy[];        /* Referred to by joy_static_stddrv[] */
+extern void rp6502_tablet_mou[];        /* Referred to by mouse_static_stddrv[] */
+
 /* End of rp6502_cc65.h */
 #endif

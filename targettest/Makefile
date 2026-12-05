@@ -129,7 +129,6 @@ LDFLAGS_arg-test_rp6502    = rp6502-argv-malloc.o
 LDFLAGS_clock-test_rp6502  = rp6502-argv-malloc.o
 LDFLAGS_ft_rp6502          = rp6502-argv-malloc.o
 LDFLAGS_getopt-test_rp6502 = rp6502-argv-malloc.o
-LDFLAGS_mouse-test_rp6502  = rp6502-argv-malloc.o
 LDFLAGS_seek_rp6502        = rp6502-argv-malloc.o
 
 # --------------------------------------------------------------------------
