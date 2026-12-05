@@ -114,6 +114,27 @@ extern struct dirent FileEntry;
 #define _DE_ISLBL(t)    (0)
 #define _DE_ISLNK(t)    (0)
 
+#elif defined(__RP6502__)
+
+/* The same layout as f_stat_t in rp6502.h. Dates and times are in the
+** format of FAT.
+*/
+struct dirent {
+    unsigned long       d_size;
+    unsigned            d_mdate;        /* Last modification */
+    unsigned            d_mtime;
+    unsigned            d_cdate;        /* Creation */
+    unsigned            d_ctime;
+    unsigned char       d_type;         /* FAT attributes */
+    char                d_altname[12+1];
+    char                d_name[255+1];
+};
+
+#define _DE_ISREG(t)    (((t) & 0x10) == 0)
+#define _DE_ISDIR(t)    (((t) & 0x10) != 0)
+#define _DE_ISLBL(t)    (0)
+#define _DE_ISLNK(t)    (0)
+
 #else
 
 struct dirent {

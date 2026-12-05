@@ -12,7 +12,11 @@
         .include        "rp6502.inc"
 
 _gmtime:
-        jsr     ldeaxi          ; A:X:sreg = *timep (32-bit load)
+        cpx     #$00            ; timep == NULL?
+        bne     @load
+        cmp     #$00
+        beq     @done           ; Return NULL, A/X already set
+@load:  jsr     ldeaxi          ; A:X:sreg = *timep (32-bit load)
         stz     RIA_XSTACK      ; zero on top keeps the unsigned time_t positive
         ldy     sreg+1
         sty     RIA_XSTACK
@@ -22,3 +26,4 @@ _gmtime:
         sta     RIA_XSTACK
         lda     #RIA_OP_GMTIME
         jmp     __rp6502_tm_call
+@done:  rts

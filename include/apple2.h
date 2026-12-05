@@ -231,15 +231,6 @@ extern unsigned char _dos_type;
 ** ProDOS 8 2.4.x - 0x24
 */
 
-/* struct stat.st_mode values */
-#define S_IFDIR  0x01
-#define S_IFREG  0x02
-#define S_IFBLK  0xFF
-#define S_IFCHR  0xFF
-#define S_IFIFO  0xFF
-#define S_IFLNK  0xFF
-#define S_IFSOCK 0xFF
-
 struct datetime {
     struct {
         unsigned day  :5;

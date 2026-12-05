@@ -8,7 +8,7 @@
         .export         _fopen
 
         .import         __fopen, __fdesc
-        .import         pushax, return0
+        .import         pushax, incsp4
 
         .include        "errno.inc"
 
@@ -33,12 +33,12 @@
         cpx     #$00
         bne     @L1
 
-; Failed to allocate a file stream
+; Failed to allocate a file stream. Drop name and mode from the stack.
 
         lda     #EMFILE
         jsr     ___seterrno     ; Set __errno, will return 0 in A
         tax
-        rts                     ; Return zero
+        jmp     incsp4          ; Return zero
 
 ; Open the file and return the file descriptor. All arguments are already
 ; in place: name and mode on the stack, and f in a/x

@@ -115,11 +115,14 @@ void tzset (void);
 
 typedef unsigned char clockid_t;
 
-/* Structure for seconds and nanoseconds */
+/* Structure for seconds and nanoseconds, also defined in sys/stat.h */
+#ifndef _HAVE_struct_timespec
+#define _HAVE_struct_timespec
 struct timespec {
     time_t  tv_sec;
     long    tv_nsec;
 };
+#endif
 
 /* Timezone representation, default is UTC */
 extern struct _timezone {
