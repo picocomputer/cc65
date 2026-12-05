@@ -1,0 +1,61 @@
+;
+; Picocomputer 6502 defines for the cc65 library
+;
+
+; Keys that cgetc() returns as the byte the terminal sends
+CH_STOP             = $03   ; Ctrl-C
+CH_TAB              = $09
+CH_ENTER            = $0D
+CH_ESC              = $1B
+CH_DEL              = $7F   ; Backspace
+
+; Keys that the terminal sends as an escape sequence
+CH_HOME             = $01
+CH_END              = $02
+CH_PGUP             = $04
+CH_PGDN             = $05
+CH_INS              = $06
+CH_DELCHR           = $19   ; The Delete key
+CH_F1               = $10
+CH_F2               = $11
+CH_F3               = $12
+CH_F4               = $13
+CH_F5               = $14
+CH_F6               = $15
+CH_F7               = $16
+CH_F8               = $17
+CH_CURS_UP          = $1C
+CH_CURS_DOWN        = $1D
+CH_CURS_RIGHT       = $1E
+CH_CURS_LEFT        = $1F
+
+; Line drawing
+CH_HLINE            = $10
+CH_VLINE            = $11
+CH_ULCORNER         = $12
+CH_URCORNER         = $13
+CH_LLCORNER         = $14
+CH_LRCORNER         = $15
+CH_TTEE             = $16
+CH_BTEE             = $17
+CH_LTEE             = $18
+CH_RTEE             = $19
+CH_CROSS            = $1A
+
+; Colors
+COLOR_BLACK         = $00
+COLOR_RED           = $01
+COLOR_GREEN         = $02
+COLOR_YELLOW        = $03
+COLOR_BLUE          = $04
+COLOR_MAGENTA       = $05
+COLOR_CYAN          = $06
+COLOR_WHITE         = $07
+COLOR_GRAY          = $08
+COLOR_LIGHTRED      = $09
+COLOR_LIGHTGREEN    = $0A
+COLOR_LIGHTYELLOW   = $0B
+COLOR_LIGHTBLUE     = $0C
+COLOR_LIGHTMAGENTA  = $0D
+COLOR_LIGHTCYAN     = $0E
+COLOR_LIGHTWHITE    = $0F
