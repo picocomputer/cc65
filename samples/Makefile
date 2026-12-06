@@ -409,8 +409,18 @@ EXELIST_sim6502 =  \
 
 EXELIST_sim65c02 = $(EXELIST_sim6502)
 
-EXELIST_rp6502 = \
-        notavailable
+EXELIST_rp6502 =   \
+        ascii      \
+        checkversion \
+        debug      \
+        gunzip65   \
+        hello      \
+        joydemo    \
+        mandelbrot \
+        mousedemo  \
+        sieve      \
+        tinyshell  \
+        tgidemo
 
 EXELIST_supervision = \
         notavailable
