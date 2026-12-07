@@ -61,5 +61,8 @@ _statvfs:
         lda     #255            ; Longest name
         ldy     #statvfs::f_namemax
         sta     (ptr4),y
+        lda     #ST_NOSUID      ; FAT has no set-user-ID bits
+        ldy     #statvfs::f_flag
+        sta     (ptr4),y
         txa                     ; success is 0
 @done:  rts

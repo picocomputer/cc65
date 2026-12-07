@@ -116,10 +116,11 @@ extern struct dirent FileEntry;
 
 #elif defined(__RP6502__)
 
-/* The same layout as f_stat_t in rp6502.h. Dates and times are in the
-** format of FAT.
-*/
+#include <sys/types.h>
+
+/* Dates and times are in the format of FAT. */
 struct dirent {
+    ino_t               d_ino;          /* Always 1, FAT has no inodes */
     unsigned long       d_size;
     unsigned            d_mdate;        /* Last modification */
     unsigned            d_mtime;

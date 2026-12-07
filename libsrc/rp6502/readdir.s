@@ -1,8 +1,8 @@
 ;
 ; struct dirent* __fastcall__ readdir (DIR* dir);
 ;
-; struct dirent has the layout of f_stat_t, so the OS fills the entry of the
-; DIR and nothing is converted.
+; struct dirent is d_ino, then the layout of f_stat_t. The OS fills the
+; f_stat_t part of the DIR in place, and readdir returns the address of d_ino.
 ;
 
         .export         _readdir
@@ -33,9 +33,13 @@ _readdir:
         ldy     #F_STAT::FNAME
         lda     (ptr2),y
         beq     @null           ; An empty name is the end of the directory
-        lda     ptr2
+        lda     ptr2            ; The dirent starts at d_ino
+        sec
+        sbc     #DIR::ENTRY - DIR::INO
         ldx     ptr2+1
-        rts
+        bcs     @ret
+        dex
+@ret:   rts
 @null:  lda     #0
         tax
         rts

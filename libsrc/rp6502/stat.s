@@ -3,7 +3,8 @@
 ;
 ; The OS returns a FAT directory entry. Its dates are local time, which
 ; mktime() of the OS turns into seconds. FAT has no date of last access, so
-; st_atim stays zero, as do the fields that FAT has nothing for.
+; st_atim stays zero, as do the fields that FAT has nothing for, except
+; st_ino and st_nlink, which are always 1.
 ;
 
         .export         _stat
@@ -50,6 +51,11 @@ _stat:
         bra     @mode
 @reg:   lda     #S_IFREG
 @mode:  ldy     #stat::st_mode
+        sta     (ptr2),y
+        lda     #1              ; st_ino, FAT has no inode numbers
+        ldy     #stat::st_ino
+        sta     (ptr2),y
+        ldy     #stat::st_nlink ; One link, FAT has no hard links
         sta     (ptr2),y
 
         ldy     #stat::st_atim  ; fdate, ftime

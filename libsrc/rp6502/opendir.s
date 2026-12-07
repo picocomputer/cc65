@@ -30,6 +30,17 @@ _opendir:
         iny
         lda     #0
         sta     (ptr1),y
+        .assert DIR::INO = DIR::DES + 2, error
+        iny
+        lda     #1              ; d_ino, FAT has no inode numbers
+        sta     (ptr1),y
+        lda     #0
+        iny
+        sta     (ptr1),y
+        iny
+        sta     (ptr1),y
+        iny
+        sta     (ptr1),y
         lda     ptr1
         ldx     ptr1+1
         rts

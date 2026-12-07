@@ -2,7 +2,7 @@
 ; Internal include file, do not use directly.
 ;
 
-; f_stat_t, the directory entry of the OS. It is the same as struct dirent.
+; f_stat_t, the directory entry of the OS. struct dirent is d_ino, then this.
 .struct F_STAT
         FSIZE           .dword
         FDATE           .word
@@ -16,5 +16,6 @@
 
 .struct DIR
         DES             .word           ; Directory descriptor of the OS
-        ENTRY           .tag F_STAT     ; The entry that readdir returns
+        INO             .dword          ; d_ino of the entry, always 1
+        ENTRY           .tag F_STAT     ; The rest of the entry, from READDIR
 .endstruct

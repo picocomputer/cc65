@@ -31,6 +31,9 @@
 ;------------------------------------------------------------------------------
 ; struct statvfs
 
+ST_RDONLY = $01
+ST_NOSUID = $02
+
 .struct statvfs
         f_bsize           .dword
         f_frsize          .dword

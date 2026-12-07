@@ -5,15 +5,19 @@
         .import         __ria_call_time
         .import         incsp1
 
-        .importzp       ptr1, sreg
+        .importzp       c_sp, ptr1, sreg
 
+        .include        "errno.inc"
         .include        "rp6502.inc"
         .include        "time.inc"
 
 _clock_gettime:
         sta     ptr1
         stx     ptr1+1          ; Save tp
-        jsr     incsp1          ; Drop clk_id, there is only one clock
+        lda     (c_sp)          ; clk_id
+        jsr     incsp1          ; Drop clk_id
+        cmp     #CLOCK_REALTIME
+        bne     @inval
         lda     #RIA_OP_TIME_GET
         jsr     __ria_call_time ; A:X:sreg = time_t (or -1)
         bcs     @done           ; error/overflow -> return -1, errno set
@@ -36,3 +40,5 @@ _clock_gettime:
         cpy     #.sizeof(timespec)-1
         bne     @nsec
 @done:  rts
+@inval: lda     #EINVAL
+        jmp     ___directerrno
