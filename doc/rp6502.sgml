@@ -49,9 +49,10 @@ does when it builds a project.
 
 <sect>Memory layout<p>
 
-The Picocomputer 6502 has no ROM, and nothing is mapped into memory except
-the page at &dollar;FF00. Everything below it is available to cc65. A program
-loads and starts at &dollar;0200, after zero page and the stack of the 6502.
+The Picocomputer 6502 has no ROM, and no hardware is mapped into memory
+except the page at &dollar;FF00. Everything below it is available to cc65. A
+program loads and starts at &dollar;0200, after zero page and the stack of the
+6502.
 
 
 
@@ -130,8 +131,8 @@ tgi_install (tgi_static_stddrv);
 
 <tt/tgi_setpalette()/ takes 8-bit values, so a TGI program can't use the
 full 16-bit color of the Picocomputer. Each value is a color of the 256-color
-ANSI palette: the 16 standard colors at 0 to 15, which the <tt/TGI_COLOR_/
-names are, a 6x6x6 color cube at 16 to 231, and grays at 232 to 255. This
+ANSI palette: the 16 standard colors at 0 to 15, named by <tt/TGI_COLOR_/, a
+6x6x6 color cube at 16 to 231, and grays at 232 to 255. This
 macro gives a color of the cube, with red, green, and blue from 0 to 5:
 
 <tscreen><verb>
