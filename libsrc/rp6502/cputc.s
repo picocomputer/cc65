@@ -110,7 +110,7 @@ conio_cup:
         jmp     conio_out
 
 ; Show the character in A at the cursor. Every byte but line drawing goes to
-; the terminal as it is, so a program can send an escape sequence.
+; the terminal as it is.
 
 conio_glyph:
         cmp     #CH_HLINE

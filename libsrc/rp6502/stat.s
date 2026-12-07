@@ -2,9 +2,10 @@
 ; int __fastcall__ stat (const char* pathname, struct stat* statbuf);
 ;
 ; The OS returns a FAT directory entry. Its dates are local time, which
-; mktime() of the OS turns into seconds. FAT has no date of last access, so
-; st_atim stays zero, as do the fields that FAT has nothing for, except
-; st_ino and st_nlink, which are always 1.
+; mktime() of the OS turns into seconds. FAT keeps no time of last status
+; change and the OS gives no time of last access, so st_ctim and st_atim are
+; st_mtim. The fields that FAT has nothing for stay zero, except st_ino and
+; st_nlink, which are always 1.
 ;
 
         .export         _stat
@@ -68,17 +69,24 @@ _stat:
         ldx     #stat::st_mtim
         jsr     fattime
         bcs     @done
-        ldy     #stat::st_atim+4 ; crdate, crtime
-        ldx     #stat::st_ctim
-        jsr     fattime
-        bcs     @done
 
-        lda     #0
-        ldy     #stat::st_atim + .sizeof(timespec) - 1
-@atim:  sta     (ptr2),y
+; Copy st_mtim down into st_ctim, then st_ctim into st_atim.
+        .assert stat::st_ctim = stat::st_atim + .sizeof(timespec), error
+        .assert stat::st_mtim = stat::st_ctim + .sizeof(timespec), error
+        clc
+        lda     ptr2
+        adc     #.sizeof(timespec)
+        sta     ptr3
+        lda     ptr2+1
+        adc     #0
+        sta     ptr3+1
+        ldy     #stat::st_ctim + .sizeof(timespec) - 1
+@copy:  lda     (ptr3),y        ; The timespec above
+        sta     (ptr2),y
         dey
         cpy     #stat::st_atim - 1
-        bne     @atim
+        bne     @copy
+        lda     #0
         tax                     ; success is 0
 @done:  rts
 @erange:

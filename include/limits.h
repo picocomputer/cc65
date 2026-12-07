@@ -63,6 +63,8 @@
 #define ULONG_MAX       4294967295UL
 
 #if __CC65_STD__ >= __CC65_STD_CC65__
+#define SSIZE_MAX       INT_MAX
+
 /* These defines that are platform dependent */
 /* FILENAME_MAX in stdlib.h is defined as the same value as PATH_MAX */
 #if defined(__APPLE2__) || defined(__APPLE3__)
