@@ -20,131 +20,147 @@ RAM, and 64 KB of extended RAM (XRAM). Its operating system runs outside the
 6502. It gives a program files, video, sound, and USB keyboards, mice, and
 gamepads, and it uses none of the RAM of the 6502.
 
-The <url url="https://picocomputer.github.io/" name="Picocomputer manual">
-describes the machine and teaches how to write programs for it. Its
+The <url url="https://picocomputer.github.io/"
+name="Picocomputer documentation"> describes the machine and teaches how to
+write programs for it. Its
 <url url="https://picocomputer.github.io/sdk.html" name="SDK page"> shows how
 to install cc65 and how to build, run, and debug a project. Start there.
 
-Read <ref id="hardware-access" name="Hardware access"> before your program
-accesses a register from C. The optimizer of cc65 ignores <tt/volatile/, so
-a program can work when it is built without the optimizer and fail when it
-is built with it.
+These parts of cc65 work on the Picocomputer:
+
+<itemize>
+<item>The C library.
+<item>conio, an alternate console.
+<item>The Tiny Graphics Interface (TGI).
+<item>The cc65 joystick driver.
+<item>The cc65 mouse driver.
+</itemize>
 
 
 
 <sect>Binary format<p>
 
-The linker writes a plain machine language program. This file has to be
-packaged into a ROM, a file that ends in <tt/.rp6502/, which the
-Picocomputer SDK does when it builds a project.
+The output of cc65 doesn't run on a Picocomputer directly. It has to be
+packaged into a ROM, which the
+<url url="https://picocomputer.github.io/sdk.html" name="Picocomputer SDK">
+does when it builds a project.
 
 
 
 <sect>Memory layout<p>
 
-The default linker configuration describes where everything goes.
-
-<descrip>
-  <tag/Program/
-  The program loads at &dollar;0200 and starts there.
-
-  <tag/Heap/
-  The C heap is located at the end of the program, and grows toward the C
-  run-time stack.
-
-  <tag/Stack/
-  The C run-time stack is 2 KB. It is located at &dollar;FEFF, and grows
-  downward.
-</descrip><p>
+The Picocomputer 6502 has no ROM, and nothing is mapped into memory except
+the page at &dollar;FF00. Everything below it is available to cc65. A program
+loads and starts at &dollar;0200, after zero page and the stack of the 6502.
 
 
 
 <sect>Platform-specific header files<p>
 
-Programs containing RP6502-specific code may use the <tt/rp6502.h/ or
-<tt/rp6502.inc/ include files.
+The Picocomputer API is in <tt/rp6502.h/ for C and in <tt/rp6502.inc/ for
+assembly.
+
+
+
+<sect>No volatile<p>
+
+cc65 performs peephole optimizations on register access, even with the
+<tt/volatile/ keyword. Wrap all register access in a pragma that disables
+optimizations:
+
+<tscreen><verb>
+&num;include &lt;rp6502.h&gt;
+
+&num;pragma optimize (push, off)
+static void timer_ack (void)
+{
+    VIA.t1_lo;
+}
+&num;pragma optimize (pop)
+</verb></tscreen>
 
 
 
 <sect>Drivers<p>
 
-The drivers are linked into the program; there are no loadable driver files.
-A program that uses the built-in drivers can't use the extended memory
-(XRAM) of the Picocomputer.
+conio, TGI, and the cc65 joystick and mouse drivers give a program a portable
+way to share code with the other 8-bit targets of cc65. They cater to machines
+far less capable than the Picocomputer, so they reach only a small part of what
+it can do. For anything more, use the Picocomputer API and SDK directly. Use
+these drivers only for code that has to run on other cc65 targets.
+
+Installing a TGI, joystick, or mouse driver dedicates all of XRAM to the
+drivers. A program that uses them can't use XRAM itself.
+
+
+<sect1>conio<p>
+
+conio is the only driver that doesn't use XRAM. It needs no install: include
+the header and call its functions. The <tt/cpeek/ functions don't work.
+
+<tscreen><verb>
+&num;include &lt;conio.h&gt;
+</verb></tscreen>
 
 
 <sect1>Graphics drivers<p>
 
-The default driver, <tt/tgi_static_stddrv/, is <tt/rp6502_320_240_16_tgi/.
+<tscreen><verb>
+&num;include &lt;tgi.h&gt;
 
-<descrip>
-  <tag><tt/rp6502_320_240_16_tgi/, <tt/rp6502_320_240_4p2_tgi/</tag>
-  320 across and 240 down (4:3): 16 colors, or 4 colors with two pages.
+tgi_install (tgi_static_stddrv);
+</verb></tscreen>
 
-  <tag><tt/rp6502_320_200_256_tgi/, <tt/rp6502_320_200_16p2_tgi/</tag>
-  320 across and 200 down (16:10): 256 colors, or 16 colors with two pages.
+<tt/tgi_static_stddrv/: 320x240, 16 colors, the same as
+<tt/rp6502_320_240_16_tgi/.
 
-  <tag><tt/rp6502_320_180_256_tgi/, <tt/rp6502_320_180_16p2_tgi/</tag>
-  320 across and 180 down (16:9): 256 colors, or 16 colors with two pages.
+<itemize>
+<item><tt/rp6502_320_240_16_tgi/: 320x240, 16 colors.
+<item><tt/rp6502_320_240_4p2_tgi/: 320x240, 4 colors, two pages.
+<item><tt/rp6502_320_200_256_tgi/: 320x200, 256 colors.
+<item><tt/rp6502_320_200_16p2_tgi/: 320x200, 16 colors, two pages.
+<item><tt/rp6502_320_180_256_tgi/: 320x180, 256 colors.
+<item><tt/rp6502_320_180_16p2_tgi/: 320x180, 16 colors, two pages.
+<item><tt/rp6502_640_480_2_tgi/: 640x480, 2 colors.
+<item><tt/rp6502_640_400_4_tgi/: 640x400, 4 colors.
+<item><tt/rp6502_640_400_2p2_tgi/: 640x400, 2 colors, two pages.
+<item><tt/rp6502_640_360_4_tgi/: 640x360, 4 colors.
+<item><tt/rp6502_640_360_2p2_tgi/: 640x360, 2 colors, two pages.
+</itemize>
 
-  <tag><tt/rp6502_640_480_2_tgi/</tag>
-  640 across and 480 down (4:3): 2 colors.
+<tt/tgi_setpalette()/ takes 8-bit values, so a TGI program can't use the
+full 16-bit color of the Picocomputer. Each value is a color of the 256-color
+ANSI palette: the 16 standard colors at 0 to 15, which the <tt/TGI_COLOR_/
+names are, a 6x6x6 color cube at 16 to 231, and grays at 232 to 255. This
+macro gives a color of the cube, with red, green, and blue from 0 to 5:
 
-  <tag><tt/rp6502_640_400_4_tgi/, <tt/rp6502_640_400_2p2_tgi/</tag>
-  640 across and 400 down (16:10): 4 colors, or 2 colors with two pages.
-
-  <tag><tt/rp6502_640_360_4_tgi/, <tt/rp6502_640_360_2p2_tgi/</tag>
-  640 across and 360 down (16:9): 4 colors, or 2 colors with two pages.
-</descrip><p>
-
-A palette entry is a color number from 0 to 255 of the 256-color ANSI
-palette. The <tt/TGI_COLOR_/ names are the first 16 color numbers.
+<tscreen><verb>
+&num;define ANSI_CUBE(r, g, b) (16 + (r) * 36 + (g) * 6 + (b))
+</verb></tscreen>
 
 
 <sect1>Joystick drivers<p>
 
-The default driver, <tt/joy_static_stddrv/, points to <tt/rp6502_stdjoy_joy/.
+<tscreen><verb>
+&num;include &lt;joystick.h&gt;
 
-<descrip>
-  <tag><tt/rp6502_stdjoy_joy/</tag>
-  The four joysticks are the four gamepads. A direction is the d-pad or the
-  left stick. Buttons 1 to 4 are <bf/A/, <bf/B/, <bf/X/, and <bf/Y/.
-</descrip><p>
+joy_install (joy_static_stddrv);
+</verb></tscreen>
+
+The driver supports four gamepads. The d-pad and the left stick both give the
+directions, and <bf/A/, <bf/B/, <bf/X/, and <bf/Y/ are buttons 1 to 4.
 
 
 <sect1>Mouse drivers<p>
 
-The default driver, <tt/mouse_static_stddrv/, points to
-<tt/rp6502_tablet_mou/.
+<tscreen><verb>
+&num;include &lt;mouse.h&gt;
 
-<descrip>
-  <tag><tt/rp6502_tablet_mou/</tag>
-  Reads the pointer of the tablet, which every mouse, pen, and touchscreen
-  moves, in pixels of the canvas; on the terminal, a character is 8 pixels
-  wide and 16 tall. The default callbacks show and hide the
-  pointer that the VGA draws. <tt/mouse_move()/ lasts until the pointer next
-  moves.
-</descrip><p>
+mouse_install (&amp;mouse_def_callbacks, mouse_static_stddrv);
+</verb></tscreen>
 
-
-<sect1>RS232 device drivers<p>
-
-No serial drivers are available for the Picocomputer.
-
-
-
-<sect>Other hints<p>
-
-<sect1>conio<p>
-
-conio draws on the terminal. <tt/clrscr()/ reads the size of the screen.
-<tt/cgetc()/ returns the keys that the terminal sends as escape sequences,
-such as the cursor keys, as one <tt/CH_/ code each; the codes are control
-codes, since every code from &dollar;20 up is a character on some keyboard.
-<tt/cputc()/ draws the <tt/CH_/ line drawing codes with the line drawing
-characters of the VT100. <tt/textcolor()/ and <tt/bgcolor()/ take any of the
-256 colors of the terminal; the <tt/COLOR_/ names are the first 16. The screen
-has no border.
+The driver takes input from a mouse, a pen, a touchscreen, or a lightgun, with
+a left and a right button.
 
 
 
