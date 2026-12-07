@@ -1,6 +1,6 @@
 ;
-; int __fastcall__ read (int fildes, void* buf, unsigned count);
-; int __fastcall__ write (int fildes, const void* buf, unsigned count);
+; ssize_t __fastcall__ read (int fildes, void* buf, size_t count);
+; ssize_t __fastcall__ write (int fildes, const void* buf, size_t count);
 ;
 
         .export         _read, _write

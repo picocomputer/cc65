@@ -14,6 +14,7 @@
 
         .importzp       ptr2, ptr3, ptr4, sreg
 
+        .include        "errno.inc"
         .include        "rp6502.inc"
         .include        "stat.inc"
 
@@ -44,6 +45,11 @@ _stat:
         bne     @pull
         lda     RIA_XSTACK      ; fattrib
         stz     RIA_OP          ; RIA_OP_DROP_XSTACK, the names
+        tax
+        ldy     #stat::st_size+3
+        lda     (ptr2),y
+        bmi     @erange         ; Over LONG_MAX
+        txa
 
         and     #$10            ; Directory
         beq     @reg
@@ -75,6 +81,9 @@ _stat:
         bne     @atim
         tax                     ; success is 0
 @done:  rts
+@erange:
+        lda     #ERANGE         ; POSIX wants EOVERFLOW, which cc65 lacks
+        jmp     ___directerrno
 
 ;--------------------------------------------------------------------------
 ; Convert the FAT date and time at offset Y of statbuf into the tv_sec at

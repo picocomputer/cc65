@@ -37,9 +37,16 @@
 #define _TIME_H
 
 
-/* Forward declaration for target.h */
+/* Forward declaration for target.h. Also defined in sys/types.h */
+#ifndef _HAVE_time_t
+#define _HAVE_time_t
 typedef unsigned long time_t;
+#endif
+
+#ifndef _HAVE_clock_t
+#define _HAVE_clock_t
 typedef unsigned long clock_t;
+#endif
 
 
 
@@ -113,7 +120,11 @@ void tzset (void);
 
 #if __CC65_STD__ >= __CC65_STD_CC65__
 
+/* clockid_t is also defined in sys/types.h */
+#ifndef _HAVE_clockid_t
+#define _HAVE_clockid_t
 typedef unsigned char clockid_t;
+#endif
 
 /* Structure for seconds and nanoseconds, also defined in sys/stat.h */
 #ifndef _HAVE_struct_timespec
