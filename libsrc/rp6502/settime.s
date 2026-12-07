@@ -1,6 +1,8 @@
 ;
 ; int __fastcall__ clock_settime (clockid_t clk_id, const struct timespec *tp);
 ;
+; The OS refuses with EACCES; POSIX wants EPERM, which cc65 lacks.
+;
 
         .import         _time_set
         .import         incsp1, ldeaxi
