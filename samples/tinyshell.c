@@ -18,6 +18,10 @@
 #define HAVE_SUBDIRS
 #endif
 
+#ifdef __RP6502__
+#define HAVE_SUBDIRS
+#endif
+
 #ifdef __CC65__
 #define CHECK_SP
 #endif

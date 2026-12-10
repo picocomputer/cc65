@@ -78,7 +78,7 @@
 @L3:    lda     ptr1
         cmp     _tgi_xres
         lda     ptr1+1
-        sbc     _tgi_xres
+        sbc     _tgi_xres+1
         bcs     @L9             ; Bail out if invisible
 
 ; Check if Y1 is negative. If so, clip it to the top border (zero).
@@ -95,7 +95,7 @@
 @L5:    lda     ptr2
         cmp     _tgi_yres
         lda     ptr2+1
-        sbc     _tgi_yres
+        sbc     _tgi_yres+1
         bcs     @L9             ; Bail out if invisible
 
 ; Check if X2 is larger than the maximum x coord. If so, clip it.

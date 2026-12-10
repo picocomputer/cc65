@@ -13,11 +13,12 @@
 
 .proc initmainargs
 
-    ; Ask the RIA for the size of the argv data, in AX. Drop the data, so
-    ; that __argv_mem() can make API calls.
+    ; Only the size is wanted: __argv_mem() needs it, and may make API
+    ; calls of its own, so the XSTACK cannot hold the data across it.
     lda     #RIA_OP_ARGV
     sta     RIA_OP
     jsr     RIA_SPIN
+    bmi     bail
     phx
     pha
     stz     RIA_OP          ; RIA_OP_DROP_XSTACK

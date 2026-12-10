@@ -13,7 +13,7 @@ int main(void)
   printf("\ncc65 time routines test program\n");
   printf("-------------------------------\n");
 
-  printf("clocks per second: %d\n", CLOCKS_PER_SEC);
+  printf("clocks per second: %lu\n", (unsigned long) CLOCKS_PER_SEC);
   printf("current clock: %ld\n", clock());
 
   printf("hit <return> to exit...");

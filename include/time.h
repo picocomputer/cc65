@@ -37,9 +37,16 @@
 #define _TIME_H
 
 
-/* Forward declaration for target.h */
+/* Forward declaration for target.h. Also defined in sys/types.h */
+#ifndef _HAVE_time_t
+#define _HAVE_time_t
 typedef unsigned long time_t;
+#endif
+
+#ifndef _HAVE_clock_t
+#define _HAVE_clock_t
 typedef unsigned long clock_t;
+#endif
 
 
 
@@ -87,7 +94,7 @@ struct tm {
 #elif defined(__GEOS__)
 #  define CLOCKS_PER_SEC        1
 #elif defined (__RP6502__)
-#  define CLOCKS_PER_SEC        1000UL
+#  define CLOCKS_PER_SEC        ((clock_t) 1000)
 #elif defined(__TELESTRAT__)
 #  define CLOCKS_PER_SEC        10
 #elif defined(__ATARI__) || defined (__LYNX__)
@@ -113,13 +120,20 @@ void tzset (void);
 
 #if __CC65_STD__ >= __CC65_STD_CC65__
 
+/* clockid_t is also defined in sys/types.h */
+#ifndef _HAVE_clockid_t
+#define _HAVE_clockid_t
 typedef unsigned char clockid_t;
+#endif
 
-/* Structure for seconds and nanoseconds */
+/* Structure for seconds and nanoseconds, also defined in sys/stat.h */
+#ifndef _HAVE_struct_timespec
+#define _HAVE_struct_timespec
 struct timespec {
     time_t  tv_sec;
     long    tv_nsec;
 };
+#endif
 
 /* Timezone representation, default is UTC */
 extern struct _timezone {

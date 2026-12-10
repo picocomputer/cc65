@@ -27,12 +27,25 @@
 #include <apple2.h>
 #endif
 
+#if !defined(__APPLE2__) && !defined(__ATARI__)
+#define HAVE_TELLDIR
+#endif
+#if !defined(__ATARI__)
+#define HAVE_REWINDDIR
+#endif
+#if !defined(__ATARI__) && !defined(__RP6502__)
+#define HAVE_D_BLOCKS
+#endif
+
 int main(void)
 {
     char* name = ".";
     unsigned char go = 0;
     DIR *D;
     register struct dirent* E;
+#ifdef HAVE_TELLDIR
+    long here;
+#endif
 
     /* Explain usage and wait for a key */
     printf ("Use the following keys:\n"
@@ -53,16 +66,25 @@ int main(void)
     /* Output the directory */
     errno = 0;
     printf("contents of \"%s\":\n", name);
-    while ((E = readdir (D)) != 0) {
+    for (;;) {
+#ifdef HAVE_TELLDIR
+        here = telldir (D);
+#endif
+        E = readdir (D);
+        if (E == 0) {
+            break;
+        }
+
         printf ("dirent.d_name[] : \"%s\"\n", E->d_name);
-#if !defined(__ATARI__)
+#ifdef HAVE_D_BLOCKS
         printf ("dirent.d_blocks : %10u\n",   E->d_blocks);
 #endif
         printf ("dirent.d_type   : %10d\n",   E->d_type);
-#if !defined(__APPLE2__) && !defined(__ATARI__)
-        printf ("telldir()       : %10lu\n",  telldir (D));
+#ifdef HAVE_TELLDIR
+        printf ("telldir()       : %10lu\n",  here);
 #endif
         printf ("---\n");
+
         if (!go) {
             switch (cgetc ()) {
                 case 'g':
@@ -71,17 +93,16 @@ int main(void)
 
                 case 'q':
                     goto done;
-#if !defined(__APPLE2__) && !defined(__ATARI__)
+#ifdef HAVE_TELLDIR
                 case 'r':
-                    seekdir (D, E->d_off);
+                    seekdir (D, here);
                     break;
 #endif
-#if !defined(__ATARI__)
+#ifdef HAVE_REWINDDIR
                 case 's':
                     rewinddir (D);
                     break;
 #endif
-
             }
         }
     }

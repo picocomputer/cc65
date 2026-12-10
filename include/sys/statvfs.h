@@ -58,6 +58,9 @@ struct statvfs {
     unsigned long     f_namemax;
 };
 
+#define ST_RDONLY 0x01
+#define ST_NOSUID 0x02
+
 
 
 /*****************************************************************************/

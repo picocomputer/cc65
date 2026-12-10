@@ -15,7 +15,9 @@
 .proc   _tgi_settextdir
 
         sta     _tgi_textdir            ; Remember the direction
-        rts
+        ldx     _tgi_textscalew+3       ; Bitmap font width scale
+        ldy     _tgi_textscaleh+3       ; Bitmap font height scale
+        jmp     tgi_textstyle           ; Pass the style to the driver
 
 .endproc
 

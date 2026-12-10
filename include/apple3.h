@@ -154,15 +154,6 @@ void dyn_cvlinexy (unsigned char v, unsigned char x, unsigned char y, unsigned c
 #define VIDEOMODE_80COL     VIDEOMODE_80x24
 
 
-/* struct stat.st_mode values */
-#define S_IFDIR  0x01
-#define S_IFREG  0x02
-#define S_IFBLK  0xFF
-#define S_IFCHR  0xFF
-#define S_IFIFO  0xFF
-#define S_IFLNK  0xFF
-#define S_IFSOCK 0xFF
-
 struct datetime {
     struct {
         unsigned day  :5;

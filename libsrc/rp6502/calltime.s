@@ -1,5 +1,5 @@
 ;
-; RIA time_t result handling shared by time() and mktime().
+; RIA time_t result handling shared by clock_gettime() and mktime().
 ;
 
         .export         __ria_call_time

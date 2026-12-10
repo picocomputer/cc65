@@ -2,6 +2,11 @@
 ; 2026, Rumbledethumps
 ;
 ; XRAM block memory access, optimally unrolled.
+;
+; The RAM pointer only moves forward from the start of the buffer. A 65816
+; adds Y to a (zp),y pointer across the 64 KB boundary into the next bank,
+; where a 6502 wraps to $0000, so a pointer biased below the buffer reads or
+; writes the wrong bank when the buffer is in zero page.
 
 .include "rp6502.inc"
 
@@ -27,31 +32,35 @@
         lda     (c_sp),y
         sta     ptr2+1
         jsr     incsp4
-        ldx     ptr3+1
-        inx                     ; pages, plus one for the partial page
-        lda     ptr3
-        and     #$F8
-        tay
-        beq     @next
-        clc                     ; bias dest so the partial page ends as Y wraps
-        adc     ptr2
-        sta     ptr2
-        bcs     :+
-        dec     ptr2+1
-:       tya
-        eor     #$FF
-        tay
-        iny
-@page:  .repeat 8
+        ldy     #0              ; dest only moves forward
+        ldx     ptr3+1          ; the whole pages
+        beq     @eights
+@page:
+        .repeat 8
         lda     rw
         sta     (ptr2),y
         iny
         .endrepeat
         bne     @page
         inc     ptr2+1
-@next:  dex
+        dex
         bne     @page
-        lda     ptr3
+@eights:
+        lda     ptr3            ; the whole eights of the partial page
+        lsr     a
+        lsr     a
+        lsr     a
+        beq     @tail
+        tax
+@eight:
+        .repeat 8
+        lda     rw
+        sta     (ptr2),y
+        iny
+        .endrepeat
+        dex
+        bne     @eight
+@tail:  lda     ptr3
         and     #7
         beq     @done
         tax
@@ -82,31 +91,35 @@
         jsr     incsp4
         lda     #1
         sta     step
-        ldx     ptr3+1
-        inx                     ; pages, plus one for the partial page
-        lda     ptr3
-        and     #$F8
-        tay
-        beq     @next
-        clc                     ; bias src so the partial page ends as Y wraps
-        adc     ptr2
-        sta     ptr2
-        bcs     :+
-        dec     ptr2+1
-:       tya
-        eor     #$FF
-        tay
-        iny
-@page:  .repeat 8
+        ldy     #0              ; src only moves forward
+        ldx     ptr3+1          ; the whole pages
+        beq     @eights
+@page:
+        .repeat 8
         lda     (ptr2),y
         sta     rw
         iny
         .endrepeat
         bne     @page
         inc     ptr2+1
-@next:  dex
+        dex
         bne     @page
-        lda     ptr3
+@eights:
+        lda     ptr3            ; the whole eights of the partial page
+        lsr     a
+        lsr     a
+        lsr     a
+        beq     @tail
+        tax
+@eight:
+        .repeat 8
+        lda     (ptr2),y
+        sta     rw
+        iny
+        .endrepeat
+        dex
+        bne     @eight
+@tail:  lda     ptr3
         and     #7
         beq     @done
         tax

@@ -27,7 +27,7 @@
 
         lda     ptr1
         cmp     _tgi_xres
-        txa
+        lda     ptr1+1
         sbc     _tgi_xres+1
         bcs     @L9
 

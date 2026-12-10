@@ -119,15 +119,15 @@ void peektest(void)
     for (j = 0; j < NUMCOLS; ++j) {
         gotoxy(j, LINE_PEEKTEST);
 // TODO: cpeekc() implementation missing for those:
-#if !defined(__TELESTRAT__)
+#if !defined(__TELESTRAT__) && !defined(__RP6502__)
         buf[j] = cpeekc();
 #endif
 // TODO: cpeekcolor() implementation missing for those:
-#if !defined(__TELESTRAT__)
+#if !defined(__TELESTRAT__) && !defined(__RP6502__)
         cbuf[j] = cpeekcolor();
 #endif
 // TODO: cpeekrevers() implementation missing for those:
-#if !defined(__TELESTRAT__)
+#if !defined(__TELESTRAT__) && !defined(__RP6502__)
         rbuf[j] = cpeekrevers();
 #endif
     }
@@ -145,7 +145,8 @@ void peektest(void)
     !defined(__CX16__) && \
     !defined(__NES__) && \
     !defined(__TELESTRAT__) && \
-    !defined(__OSIC1P__)
+    !defined(__OSIC1P__) && \
+    !defined(__RP6502__)
     gotoxy(0, LINE_PEEKTEST);
     cpeeks(buf, NUMCOLS);
     (void)textcolor(1);

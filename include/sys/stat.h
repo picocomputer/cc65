@@ -51,10 +51,36 @@
 
 
 
+/* struct timespec is also defined in time.h, but only in cc65 mode */
+#ifndef _HAVE_struct_timespec
+#define _HAVE_struct_timespec
+struct timespec {
+    time_t  tv_sec;
+    long    tv_nsec;
+};
+#endif
+
 #define S_IREAD  0x01
 #define S_IWRITE 0x02
 
 #define S_IFMT   0x03
+
+/* struct stat.st_mode values */
+#define S_IFDIR  0x01
+#define S_IFREG  0x02
+#define S_IFBLK  0xFF
+#define S_IFCHR  0xFF
+#define S_IFIFO  0xFF
+#define S_IFLNK  0xFF
+#define S_IFSOCK 0xFF
+
+#define S_ISDIR(m)  (((m) & S_IFMT) == S_IFDIR)
+#define S_ISREG(m)  (((m) & S_IFMT) == S_IFREG)
+#define S_ISBLK(m)  (((m) & S_IFMT) == S_IFBLK)
+#define S_ISCHR(m)  (((m) & S_IFMT) == S_IFCHR)
+#define S_ISFIFO(m) (((m) & S_IFMT) == S_IFIFO)
+#define S_ISLNK(m)  (((m) & S_IFMT) == S_IFLNK)
+#define S_ISSOCK(m) (((m) & S_IFMT) == S_IFSOCK)
 
 struct stat {
     dev_t           st_dev;

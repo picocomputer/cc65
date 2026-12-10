@@ -67,6 +67,9 @@
 #  include <osic1p.h>
 #elif defined(__PCE__)
 #  include <pce.h>
+#elif defined(__RP6502__)
+#  include <rp6502.h>
+#  include <rp6502_cc65.h>
 #elif defined(__SUPERVISION__)
 #  include <supervision.h>
 #elif defined(__TELESTRAT__)

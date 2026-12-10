@@ -52,6 +52,14 @@
         ldy     _tgi_fontwidth          ; Get width of bitmap font in pixels
         sty     ptr1                    ; Save for later
         ldy     #0                      ; Address the width
+        jsr     process_onedim          ; Process width
+
+; Pass the style to the driver
+
+        lda     _tgi_textdir
+        ldx     _tgi_textscalew+3       ; Bitmap font width scale
+        ldy     _tgi_textscaleh+3       ; Bitmap font height scale
+        jmp     tgi_textstyle
 
 ; Process one character dimension. That means:
 ;

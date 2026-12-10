@@ -55,6 +55,12 @@
 typedef unsigned size_t;
 #endif
 
+/* We need ssize_t if sys/types is not included */
+#ifndef _HAVE_ssize_t
+#define _HAVE_ssize_t
+typedef int ssize_t;
+#endif
+
 /* We need off_t if sys/types is not included */
 #ifndef _HAVE_off_t
 #define _HAVE_off_t
@@ -74,8 +80,8 @@ extern int optind, opterr, optopt;
 
 
 /* Files */
-int __fastcall__ write (int fd, const void* buf, unsigned count);
-int __fastcall__ read (int fd, void* buf, unsigned count);
+ssize_t __fastcall__ write (int fd, const void* buf, size_t count);
+ssize_t __fastcall__ read (int fd, void* buf, size_t count);
 off_t __fastcall__ lseek (int fd, off_t offset, int whence);
 int __fastcall__ syncfs (int fd);
 int __fastcall__ isatty (int fd);

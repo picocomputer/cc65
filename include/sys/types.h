@@ -44,6 +44,34 @@
 
 
 
+/* size_t is also defined in stddef.h and others */
+#ifndef _HAVE_size_t
+#define _HAVE_size_t
+typedef unsigned size_t;
+#endif
+
+/* ssize_t is also defined in unistd.h */
+#ifndef _HAVE_ssize_t
+#define _HAVE_ssize_t
+typedef int ssize_t;
+#endif
+
+/* time_t, clock_t and clockid_t are also defined in time.h */
+#ifndef _HAVE_time_t
+#define _HAVE_time_t
+typedef unsigned long time_t;
+#endif
+
+#ifndef _HAVE_clock_t
+#define _HAVE_clock_t
+typedef unsigned long clock_t;
+#endif
+
+#ifndef _HAVE_clockid_t
+#define _HAVE_clockid_t
+typedef unsigned char clockid_t;
+#endif
+
 /* off_t is also defined in unistd.h */
 #ifndef _HAVE_off_t
 #define _HAVE_off_t
