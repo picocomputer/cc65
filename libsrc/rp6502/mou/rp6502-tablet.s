@@ -147,8 +147,8 @@ INSTALL:
         lda     #$01
         sta     RIA_STEP1
         .assert TABLET_CURSOR_OFF = 0, error
-        .assert tablet_t::status = tablet_t::control + 1, error
-        stz     RIA_RW1                 ; control
+        .assert tablet_t::status = tablet_t::cursor + 1, error
+        stz     RIA_RW1                 ; cursor
         stz     RIA_RW1                 ; status
         jsr     CHIDE
 

@@ -62,7 +62,7 @@ TABLET_CURSOR_ARROW = 1
 .endmacro
 
 .struct tablet_t
-    control .byte
+    cursor  .byte
     status  .byte
     wheel   .byte
     pan     .byte

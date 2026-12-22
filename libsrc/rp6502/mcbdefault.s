@@ -22,9 +22,9 @@ hide:   ldx     #TABLET_CURSOR_OFF
 ; Show the mouse pointer.
 
 show:   ldx     #TABLET_CURSOR_ARROW
-shape:  lda     #<(XRAM_TABLET + tablet_t::control)
+shape:  lda     #<(XRAM_TABLET + tablet_t::cursor)
         sta     RIA_ADDR1
-        lda     #>(XRAM_TABLET + tablet_t::control)
+        lda     #>(XRAM_TABLET + tablet_t::cursor)
         sta     RIA_ADDR1+1
         stx     RIA_RW1
         ; Fall through
