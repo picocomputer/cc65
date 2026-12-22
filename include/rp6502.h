@@ -133,6 +133,12 @@ struct __RP6502
 #define RIA_ATTR_CLK_RUN_DS 0x12
 #define RIA_ATTR_CLK_RUN_S 0x13
 
+/* The interrupts of ria_irq_read() and ria_irq_write(). */
+
+#define RIA_IRQ_VSYNC 0x80
+#define RIA_IRQ_SIGINT 0x40
+#define RIA_IRQ_OP 0x20
+
 /* C API for the RIA. */
 
 typedef struct {

@@ -99,6 +99,11 @@ RIA_ATTR_CLK_RUN_CS       = $11
 RIA_ATTR_CLK_RUN_DS       = $12
 RIA_ATTR_CLK_RUN_S        = $13
 
+; The interrupts of RIA_IRQ
+RIA_IRQ_VSYNC             = $80
+RIA_IRQ_SIGINT            = $40
+RIA_IRQ_OP                = $20
+
 ; PIX extended registers, the assembly form of xreg()
 .macro xreg_values v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15
   .ifnblank v0
